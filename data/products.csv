@@ -1,0 +1,51 @@
+product_id,product_name,category,price
+1,Laptop Pro 15,Electronics,301.31
+2,Wireless Mouse,Electronics,313.5
+3,USB-C Cable,Electronics,215.42
+4,Bluetooth Speaker,Electronics,296.0
+5,Smart Watch,Electronics,266.16
+6,Tablet 10,Electronics,468.01
+7,Phone Case,Electronics,110.09
+8,Power Bank,Electronics,360.93
+9,Headphones,Electronics,126.96
+10,Keyboard,Electronics,203.94
+11,Cotton T-Shirt,Clothing,339.13
+12,Denim Jeans,Clothing,157.0
+13,Running Shoes,Clothing,164.93
+14,Winter Jacket,Clothing,378.41
+15,Summer Dress,Clothing,45.55
+16,Baseball Cap,Clothing,234.56
+17,Socks Pack,Clothing,499.24
+18,Leather Belt,Clothing,498.09
+19,Sunglasses,Clothing,45.9
+20,Backpack,Clothing,114.45
+21,Python Programming,Books,139.95
+22,Data Science Guide,Books,467.3
+23,Fiction Novel,Books,441.62
+24,Cookbook,Books,440.84
+25,History Book,Books,191.07
+26,Biography,Books,87.3
+27,Self-Help,Books,418.54
+28,Mystery Thriller,Books,354.73
+29,Sci-Fi,Books,309.72
+30,Poetry,Books,493.74
+31,Coffee Maker,Home & Garden,330.45
+32,Garden Tools,Home & Garden,13.83
+33,Plant Pot,Home & Garden,410.38
+34,LED Bulbs,Home & Garden,156.7
+35,Kitchen Knife Set,Home & Garden,335.06
+36,Towels Set,Home & Garden,470.08
+37,Candles,Home & Garden,75.8
+38,Picture Frame,Home & Garden,66.56
+39,Vase,Home & Garden,62.45
+40,Rug,Home & Garden,281.08
+41,Yoga Mat,Sports,143.45
+42,Dumbbells,Sports,306.37
+43,Basketball,Sports,361.63
+44,Tennis Racket,Sports,109.76
+45,Running Shorts,Sports,320.78
+46,Water Bottle,Sports,139.35
+47,Gym Bag,Sports,249.38
+48,Resistance Bands,Sports,453.61
+49,Jump Rope,Sports,424.59
+50,Fitness Tracker,Sports,55.23

@@ -1,0 +1,74 @@
+================================================================================
+EXAMPLE OUTPUT FROM REPORT QUERY
+================================================================================
+
+This file shows sample output from the SQL query in queries/report_query.sql
+when executed against the ecom.db database.
+
+Query: Joins users, orders, order_items, products, and payments tables
+Output columns: user_name, product_name, quantity, total_amount, payment_status
+
+================================================================================
+SAMPLE RESULTS (First 20 rows shown)
+================================================================================
+
+user_name            | product_name         | quantity | total_amount    | payment_status
+--------------------------------------------------------------------------------
+Barbara Davis        | Picture Frame        | 2        | 133.12          | Completed
+Barbara Davis        | Summer Dress         | 3        | 136.65          | Completed
+Barbara Lopez        | Backpack             | 1        | 114.45          | Refunded
+Barbara Lopez        | Keyboard             | 5        | 1019.70         | Refunded
+Barbara Lopez        | Fitness Tracker      | 4        | 220.92          | Failed
+Barbara Lopez        | Smart Watch          | 3        | 798.48          | Failed
+Christopher Anderson | Laptop Pro 15        | 4        | 1205.24         | Refunded
+Christopher Anderson | Sci-Fi               | 5        | 1548.60         | Refunded
+Christopher Anderson | Data Science Guide   | 4        | 1869.20         | Refunded
+Christopher Anderson | Running Shorts       | 4        | 1283.12         | Refunded
+Christopher Davis    | Jump Rope            | 4        | 1698.36         | Failed
+Christopher Davis    | Power Bank           | 5        | 1804.65         | Failed
+Christopher Davis    | Basketball           | 1        | 361.63          | Refunded
+Christopher Davis    | Basketball           | 4        | 1446.52         | Refunded
+Christopher Davis    | Self-Help            | 3        | 1255.62         | Refunded
+Christopher Jackson  | Backpack             | 4        | 457.80          | Completed
+Christopher Jackson  | Fiction Novel        | 5        | 2208.10         | Completed
+Christopher Jackson  | Poetry               | 3        | 1481.22         | Completed
+Christopher Jackson  | Running Shorts       | 3        | 962.34          | Completed
+Christopher Taylor   | Running Shorts       | 4        | 1283.12         | Pending
+
+... and 380 more rows
+
+Total rows returned: 400
+
+================================================================================
+QUERY EXPLANATION
+================================================================================
+
+The query performs the following joins:
+1. users -> orders (via user_id)
+2. orders -> order_items (via order_id)
+3. order_items -> products (via product_id)
+4. orders -> payments (via order_id)
+
+The total_amount is calculated as: quantity × product.price
+
+Results are ordered by user_name, order_id, and product_name for easy reading.
+
+================================================================================
+DATA STATISTICS
+================================================================================
+
+- Total Users: 100
+- Total Products: 50
+- Total Orders: 200
+- Total Order Items: 400
+- Total Payments: 200
+- Total Report Rows: 400 (one row per order item)
+
+Payment Status Distribution:
+- Completed: Various orders
+- Pending: Various orders
+- Failed: Various orders
+- Refunded: Various orders
+
+================================================================================
+

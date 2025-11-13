@@ -1,0 +1,3025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Database Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #555;
+            margin-top: 30px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #4CAF50;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 12px;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .payment-status {
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 11px;
+        }
+        .status-completed {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .status-pending {
+            background-color: #FF9800;
+            color: white;
+        }
+        .status-failed {
+            background-color: #f44336;
+            color: white;
+        }
+        .status-refunded {
+            background-color: #9E9E9E;
+            color: white;
+        }
+        .summary {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 12px;
+            text-align: center;
+        }
+        .amount {
+            text-align: right;
+            font-family: 'Courier New', monospace;
+        }
+        .quantity {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 E-Commerce Database Report</h1>
+        <p><strong>Generated:</strong> 2025-11-14 02:32:17</p>
+        
+        <h2>Database Statistics</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Users</div>
+                <div class="stat-value">100</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Products</div>
+                <div class="stat-value">50</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Orders</div>
+                <div class="stat-value">200</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Order Items</div>
+                <div class="stat-value">400</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Payments</div>
+                <div class="stat-value">200</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Unique Users (in orders)</div>
+                <div class="stat-value">71</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Unique Products (ordered)</div>
+                <div class="stat-value">50</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Revenue</div>
+                <div class="stat-value">$332,663.77</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Avg Order Item Value</div>
+                <div class="stat-value">$831.66</div>
+            </div>
+        </div>
+        
+        <h2>Payment Status Breakdown</h2>
+        <div class="summary">
+            <table style="max-width: 400px;">
+                <tr>
+                    <th>Payment Status</th>
+                    <th>Count</th>
+                    <th>Percentage</th>
+                </tr>
+
+                <tr>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                    <td class="quantity">60</td>
+                    <td class="amount">30.0%</td>
+                </tr>
+
+                <tr>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                    <td class="quantity">53</td>
+                    <td class="amount">26.5%</td>
+                </tr>
+
+                <tr>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                    <td class="quantity">44</td>
+                    <td class="amount">22.0%</td>
+                </tr>
+
+                <tr>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                    <td class="quantity">43</td>
+                    <td class="amount">21.5%</td>
+                </tr>
+
+            </table>
+        </div>
+        
+        <h2>Detailed Report: User Orders with Products</h2>
+        <p><strong>Total Rows:</strong> 400</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>User Name</th>
+                    <th>Product Name</th>
+                    <th>Quantity</th>
+                    <th>Total Amount</th>
+                    <th>Payment Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Barbara Davis</td>
+                    <td>Picture Frame</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$133.12</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Barbara Davis</td>
+                    <td>Summer Dress</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$136.65</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Barbara Lopez</td>
+                    <td>Backpack</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$114.45</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Barbara Lopez</td>
+                    <td>Keyboard</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,019.70</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Barbara Lopez</td>
+                    <td>Fitness Tracker</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$220.92</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Barbara Lopez</td>
+                    <td>Smart Watch</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$798.48</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Anderson</td>
+                    <td>Laptop Pro 15</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,205.24</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Anderson</td>
+                    <td>Sci-Fi</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,548.60</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Anderson</td>
+                    <td>Data Science Guide</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,869.20</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Anderson</td>
+                    <td>Running Shorts</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,283.12</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Davis</td>
+                    <td>Jump Rope</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,698.36</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Davis</td>
+                    <td>Power Bank</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,804.65</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Davis</td>
+                    <td>Basketball</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$361.63</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Davis</td>
+                    <td>Basketball</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,446.52</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Davis</td>
+                    <td>Self-Help</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,255.62</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Jackson</td>
+                    <td>Backpack</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$457.80</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Jackson</td>
+                    <td>Fiction Novel</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,208.10</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Jackson</td>
+                    <td>Poetry</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,481.22</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Jackson</td>
+                    <td>Running Shorts</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$962.34</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Taylor</td>
+                    <td>Running Shorts</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,283.12</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Taylor</td>
+                    <td>Summer Dress</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$136.65</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Taylor</td>
+                    <td>Sunglasses</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$45.90</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Taylor</td>
+                    <td>Water Bottle</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$418.05</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Taylor</td>
+                    <td>Basketball</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$723.26</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Taylor</td>
+                    <td>Mystery Thriller</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$354.73</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Christopher Taylor</td>
+                    <td>Yoga Mat</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$717.25</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>David Brown</td>
+                    <td>Coffee Maker</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,652.25</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>David Brown</td>
+                    <td>Dumbbells</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,225.48</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>David Brown</td>
+                    <td>Leather Belt</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$996.18</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>David Brown</td>
+                    <td>Picture Frame</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$266.24</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>David Brown</td>
+                    <td>USB-C Cable</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$430.84</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>David Brown</td>
+                    <td>Cookbook</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,204.20</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>David Brown</td>
+                    <td>Jump Rope</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,698.36</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>David Brown</td>
+                    <td>Running Shoes</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$824.65</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>David Brown</td>
+                    <td>Self-Help</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$418.54</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>David Johnson</td>
+                    <td>Fiction Novel</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,324.86</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>David Johnson</td>
+                    <td>Keyboard</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$815.76</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>David Johnson</td>
+                    <td>Kitchen Knife Set</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,340.24</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>David Johnson</td>
+                    <td>Picture Frame</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$266.24</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>David Johnson</td>
+                    <td>Towels Set</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,350.40</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>David Smith</td>
+                    <td>History Book</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$764.28</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>David Smith</td>
+                    <td>Phone Case</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$220.18</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Elizabeth Anderson</td>
+                    <td>Poetry</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,481.22</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Elizabeth Anderson</td>
+                    <td>Running Shorts</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,283.12</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Elizabeth Anderson</td>
+                    <td>Sci-Fi</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$309.72</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Elizabeth Anderson</td>
+                    <td>Fitness Tracker</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$110.46</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Elizabeth Anderson</td>
+                    <td>Summer Dress</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$91.10</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Elizabeth Anderson</td>
+                    <td>Vase</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$187.35</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Elizabeth Anderson</td>
+                    <td>Candles</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$379.00</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Elizabeth Anderson</td>
+                    <td>Fiction Novel</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$441.62</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Elizabeth Anderson</td>
+                    <td>Winter Jacket</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$756.82</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Elizabeth Miller</td>
+                    <td>Biography</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$261.90</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Elizabeth Miller</td>
+                    <td>LED Bulbs</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$156.70</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Elizabeth Miller</td>
+                    <td>Resistance Bands</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,360.83</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Elizabeth Miller</td>
+                    <td>Summer Dress</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$136.65</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Elizabeth Moore</td>
+                    <td>Garden Tools</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$55.32</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Elizabeth Moore</td>
+                    <td>Plant Pot</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,051.90</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Elizabeth Moore</td>
+                    <td>Tablet 10</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,340.05</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>James Garcia</td>
+                    <td>Data Science Guide</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,401.90</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>James Garcia</td>
+                    <td>Mystery Thriller</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,773.65</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>James Garcia</td>
+                    <td>Running Shorts</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,283.12</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>James Lee</td>
+                    <td>Basketball</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,084.89</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>James Lee</td>
+                    <td>Cookbook</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$881.68</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>James Lee</td>
+                    <td>Tennis Racket</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$439.04</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>James Williams</td>
+                    <td>Jump Rope</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$849.18</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>James Williams</td>
+                    <td>Power Bank</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,804.65</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>James Williams</td>
+                    <td>Running Shoes</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$329.86</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Jennifer Anderson</td>
+                    <td>Phone Case</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$110.09</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Jennifer Anderson</td>
+                    <td>Running Shorts</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$641.56</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Jennifer Anderson</td>
+                    <td>Yoga Mat</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$573.80</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Jennifer Lopez</td>
+                    <td>Baseball Cap</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$469.12</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Jennifer Lopez</td>
+                    <td>Towels Set</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$470.08</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Jennifer Lopez</td>
+                    <td>Garden Tools</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$41.49</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Jennifer Lopez</td>
+                    <td>Plant Pot</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,231.14</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Jennifer Lopez</td>
+                    <td>Power Bank</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$721.86</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Jennifer Lopez</td>
+                    <td>Self-Help</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,674.16</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Jennifer Rodriguez</td>
+                    <td>History Book</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$955.35</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Jennifer Rodriguez</td>
+                    <td>LED Bulbs</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$470.10</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Jennifer Rodriguez</td>
+                    <td>Poetry</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,468.70</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Jennifer Rodriguez</td>
+                    <td>Towels Set</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,410.24</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Jennifer Rodriguez</td>
+                    <td>Vase</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$249.80</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Jennifer Wilson</td>
+                    <td>Sci-Fi</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$619.44</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Miller</td>
+                    <td>Baseball Cap</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$938.24</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Miller</td>
+                    <td>Garden Tools</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$69.15</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Miller</td>
+                    <td>Jump Rope</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$849.18</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Miller</td>
+                    <td>Running Shoes</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$164.93</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Miller</td>
+                    <td>Running Shorts</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,283.12</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Miller</td>
+                    <td>Backpack</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$457.80</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Miller</td>
+                    <td>Socks Pack</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$998.48</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Miller</td>
+                    <td>USB-C Cable</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,077.10</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Miller</td>
+                    <td>Yoga Mat</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$143.45</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Miller</td>
+                    <td>Yoga Mat</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$143.45</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Miller</td>
+                    <td>Cookbook</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,322.52</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Miller</td>
+                    <td>Phone Case</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$220.18</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Miller</td>
+                    <td>Picture Frame</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$266.24</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Miller</td>
+                    <td>Yoga Mat</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$430.35</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Smith</td>
+                    <td>History Book</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$764.28</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Smith</td>
+                    <td>Picture Frame</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$266.24</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Smith</td>
+                    <td>Sci-Fi</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$929.16</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Smith</td>
+                    <td>Summer Dress</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$227.75</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Smith</td>
+                    <td>Vase</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$312.25</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Jessica Smith</td>
+                    <td>Tennis Racket</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$219.52</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>John Davis</td>
+                    <td>Cotton T-Shirt</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$339.13</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>John Davis</td>
+                    <td>Poetry</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,481.22</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>John Davis</td>
+                    <td>Socks Pack</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$499.24</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>John Davis</td>
+                    <td>Tennis Racket</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$548.80</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>John Davis</td>
+                    <td>Data Science Guide</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$934.60</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>John Davis</td>
+                    <td>Headphones</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$634.80</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>John Davis</td>
+                    <td>Jump Rope</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,122.95</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>John Davis</td>
+                    <td>Winter Jacket</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$378.41</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>John Davis</td>
+                    <td>Wireless Mouse</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$313.50</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>John Davis</td>
+                    <td>Leather Belt</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$996.18</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>John Davis</td>
+                    <td>Vase</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$62.45</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>John Jackson</td>
+                    <td>Bluetooth Speaker</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,480.00</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>John Jackson</td>
+                    <td>Leather Belt</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$498.09</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>John Jackson</td>
+                    <td>Baseball Cap</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$703.68</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>John Jackson</td>
+                    <td>Sci-Fi</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,238.88</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>John Jackson</td>
+                    <td>Mystery Thriller</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,773.65</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>John Jackson</td>
+                    <td>Phone Case</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$220.18</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>John Jackson</td>
+                    <td>Running Shorts</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$962.34</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>John Jackson</td>
+                    <td>Tablet 10</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,872.04</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>John Williams</td>
+                    <td>Gym Bag</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$748.14</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>John Williams</td>
+                    <td>Laptop Pro 15</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$903.93</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>John Williams</td>
+                    <td>Plant Pot</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,231.14</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>John Williams</td>
+                    <td>Candles</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$303.20</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>John Williams</td>
+                    <td>Poetry</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,481.22</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>John Williams</td>
+                    <td>Running Shoes</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$329.86</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>John Williams</td>
+                    <td>Summer Dress</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$182.20</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>John Williams</td>
+                    <td>Data Science Guide</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,336.50</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>John Williams</td>
+                    <td>Dumbbells</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$306.37</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>John Williams</td>
+                    <td>History Book</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$573.21</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>John Williams</td>
+                    <td>Running Shorts</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,283.12</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>John Williams</td>
+                    <td>Yoga Mat</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$573.80</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>John Williams</td>
+                    <td>Baseball Cap</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,172.80</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>John Williams</td>
+                    <td>Mystery Thriller</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$709.46</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>John Williams</td>
+                    <td>Self-Help</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,092.70</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>John Wilson</td>
+                    <td>Bluetooth Speaker</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$296.00</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>John Wilson</td>
+                    <td>Jump Rope</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,122.95</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>John Wilson</td>
+                    <td>Keyboard</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$407.88</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>John Wilson</td>
+                    <td>Leather Belt</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,992.36</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>John Wilson</td>
+                    <td>Tablet 10</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$468.01</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Joseph Davis</td>
+                    <td>Data Science Guide</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$467.30</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Joseph Davis</td>
+                    <td>Denim Jeans</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$628.00</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Joseph Davis</td>
+                    <td>Garden Tools</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$41.49</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Joseph Davis</td>
+                    <td>Winter Jacket</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,135.23</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Joseph Davis</td>
+                    <td>Headphones</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$507.84</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Joseph Davis</td>
+                    <td>Kitchen Knife Set</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$670.12</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Joseph Martin</td>
+                    <td>Basketball</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,808.15</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Joseph Martin</td>
+                    <td>Plant Pot</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$410.38</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Joseph Martin</td>
+                    <td>Power Bank</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,443.72</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Anderson</td>
+                    <td>Dumbbells</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$306.37</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Anderson</td>
+                    <td>Garden Tools</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$69.15</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Anderson</td>
+                    <td>Self-Help</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,255.62</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Anderson</td>
+                    <td>USB-C Cable</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$646.26</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Anderson</td>
+                    <td>Cookbook</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$440.84</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Anderson</td>
+                    <td>Fiction Novel</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,208.10</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Anderson</td>
+                    <td>Jump Rope</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,273.77</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Anderson</td>
+                    <td>Summer Dress</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$45.55</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Garcia</td>
+                    <td>Basketball</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,446.52</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Garcia</td>
+                    <td>Jump Rope</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,122.95</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Garcia</td>
+                    <td>USB-C Cable</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$861.68</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Garcia</td>
+                    <td>Sci-Fi</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$309.72</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Garcia</td>
+                    <td>Gym Bag</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$498.76</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Garcia</td>
+                    <td>Python Programming</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$559.80</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Garcia</td>
+                    <td>Tablet 10</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,404.03</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Garcia</td>
+                    <td>Biography</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$349.20</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Garcia</td>
+                    <td>Data Science Guide</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,869.20</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Garcia</td>
+                    <td>Gym Bag</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$498.76</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Garcia</td>
+                    <td>Mystery Thriller</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,418.92</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Garcia</td>
+                    <td>Summer Dress</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$182.20</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Lopez</td>
+                    <td>Data Science Guide</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,401.90</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Lopez</td>
+                    <td>Keyboard</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,019.70</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Lopez</td>
+                    <td>Laptop Pro 15</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$602.62</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Lopez</td>
+                    <td>Fitness Tracker</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$220.92</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Lopez</td>
+                    <td>Poetry</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,468.70</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Thomas</td>
+                    <td>Laptop Pro 15</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,506.55</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Thomas</td>
+                    <td>Tennis Racket</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$109.76</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Karen Thomas</td>
+                    <td>Vase</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$249.80</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Brown</td>
+                    <td>Data Science Guide</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,401.90</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Brown</td>
+                    <td>Towels Set</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$470.08</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Brown</td>
+                    <td>Vase</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$187.35</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Davis</td>
+                    <td>Basketball</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,808.15</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Davis</td>
+                    <td>Cookbook</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,763.36</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Davis</td>
+                    <td>Towels Set</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,350.40</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Garcia</td>
+                    <td>Jump Rope</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,273.77</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Garcia</td>
+                    <td>Picture Frame</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$66.56</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Garcia</td>
+                    <td>Socks Pack</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$499.24</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Garcia</td>
+                    <td>Tablet 10</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$936.02</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Garcia</td>
+                    <td>Tennis Racket</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$548.80</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Garcia</td>
+                    <td>Python Programming</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$139.95</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Garcia</td>
+                    <td>Sunglasses</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$137.70</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Garcia</td>
+                    <td>Wireless Mouse</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$313.50</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Hernandez</td>
+                    <td>Tennis Racket</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$329.28</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Johnson</td>
+                    <td>Headphones</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$507.84</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Johnson</td>
+                    <td>Sunglasses</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$229.50</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Martinez</td>
+                    <td>Backpack</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$343.35</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Martinez</td>
+                    <td>Gym Bag</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$498.76</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Martinez</td>
+                    <td>Summer Dress</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$45.55</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Miller</td>
+                    <td>Keyboard</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$407.88</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Miller</td>
+                    <td>Garden Tools</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$69.15</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Miller</td>
+                    <td>Jump Rope</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,122.95</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Miller</td>
+                    <td>Leather Belt</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$996.18</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Miller</td>
+                    <td>Sci-Fi</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,238.88</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Moore</td>
+                    <td>Fitness Tracker</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$220.92</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Moore</td>
+                    <td>Poetry</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,974.96</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Moore</td>
+                    <td>Rug</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,405.40</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Moore</td>
+                    <td>Bluetooth Speaker</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$888.00</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Moore</td>
+                    <td>Coffee Maker</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,321.80</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Moore</td>
+                    <td>Coffee Maker</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$330.45</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Moore</td>
+                    <td>Data Science Guide</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$934.60</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Moore</td>
+                    <td>Sunglasses</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$183.60</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Moore</td>
+                    <td>Gym Bag</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$498.76</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Moore</td>
+                    <td>Poetry</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$493.74</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Moore</td>
+                    <td>Self-Help</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$837.08</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Moore</td>
+                    <td>Smart Watch</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,064.64</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Moore</td>
+                    <td>Socks Pack</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,497.72</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Moore</td>
+                    <td>Backpack</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$457.80</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Moore</td>
+                    <td>Bluetooth Speaker</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,184.00</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Moore</td>
+                    <td>Dumbbells</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$306.37</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Moore</td>
+                    <td>Summer Dress</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$227.75</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Moore</td>
+                    <td>USB-C Cable</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,077.10</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Smith</td>
+                    <td>Mystery Thriller</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$354.73</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Smith</td>
+                    <td>Smart Watch</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$532.32</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Smith</td>
+                    <td>Summer Dress</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$45.55</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Smith</td>
+                    <td>USB-C Cable</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,077.10</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Smith</td>
+                    <td>Yoga Mat</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$430.35</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Wilson</td>
+                    <td>Leather Belt</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,490.45</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Wilson</td>
+                    <td>Smart Watch</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$532.32</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Wilson</td>
+                    <td>Mystery Thriller</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$354.73</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Wilson</td>
+                    <td>Poetry</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$493.74</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Wilson</td>
+                    <td>Resistance Bands</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$453.61</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Wilson</td>
+                    <td>Smart Watch</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,064.64</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Linda Wilson</td>
+                    <td>Towels Set</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,410.24</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Brown</td>
+                    <td>Kitchen Knife Set</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$335.06</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Brown</td>
+                    <td>Laptop Pro 15</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$903.93</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Brown</td>
+                    <td>Tablet 10</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,872.04</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Brown</td>
+                    <td>Towels Set</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,410.24</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Brown</td>
+                    <td>Dumbbells</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$306.37</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Brown</td>
+                    <td>Rug</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$562.16</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Brown</td>
+                    <td>Towels Set</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,410.24</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Brown</td>
+                    <td>Wireless Mouse</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,567.50</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Davis</td>
+                    <td>Cookbook</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,763.36</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Davis</td>
+                    <td>Gym Bag</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,246.90</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Davis</td>
+                    <td>Mystery Thriller</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$709.46</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Davis</td>
+                    <td>Water Bottle</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$278.70</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Davis</td>
+                    <td>Running Shorts</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$641.56</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Davis</td>
+                    <td>Sci-Fi</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$309.72</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Davis</td>
+                    <td>Summer Dress</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$182.20</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Davis</td>
+                    <td>Tablet 10</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,404.03</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Davis</td>
+                    <td>Fiction Novel</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,766.48</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Jackson</td>
+                    <td>Basketball</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,808.15</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Jackson</td>
+                    <td>Poetry</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,481.22</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Jackson</td>
+                    <td>Resistance Bands</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$907.22</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Mary Jackson</td>
+                    <td>Self-Help</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,092.70</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Hernandez</td>
+                    <td>Headphones</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$126.96</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Jones</td>
+                    <td>Garden Tools</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$13.83</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Jones</td>
+                    <td>Headphones</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$634.80</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Jones</td>
+                    <td>History Book</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$382.14</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Jones</td>
+                    <td>Picture Frame</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$199.68</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Jones</td>
+                    <td>Python Programming</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$559.80</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Martin</td>
+                    <td>Socks Pack</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$499.24</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Martin</td>
+                    <td>Yoga Mat</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$286.90</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Martin</td>
+                    <td>Cotton T-Shirt</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,695.65</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Martin</td>
+                    <td>Power Bank</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,443.72</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Martin</td>
+                    <td>Wireless Mouse</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$940.50</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Martin</td>
+                    <td>Smart Watch</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,330.80</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Martin</td>
+                    <td>Yoga Mat</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$143.45</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Taylor</td>
+                    <td>Candles</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$75.80</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Williams</td>
+                    <td>Denim Jeans</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$471.00</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Williams</td>
+                    <td>Laptop Pro 15</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,506.55</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Williams</td>
+                    <td>Summer Dress</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$136.65</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Williams</td>
+                    <td>Coffee Maker</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,321.80</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Williams</td>
+                    <td>Fitness Tracker</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$165.69</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Williams</td>
+                    <td>Phone Case</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$440.36</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Williams</td>
+                    <td>Plant Pot</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,051.90</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Williams</td>
+                    <td>Power Bank</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$360.93</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Williams</td>
+                    <td>Tablet 10</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$468.01</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Wilson</td>
+                    <td>Backpack</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$572.25</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Wilson</td>
+                    <td>Baseball Cap</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$469.12</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Wilson</td>
+                    <td>Power Bank</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$360.93</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Wilson</td>
+                    <td>Yoga Mat</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$717.25</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Wilson</td>
+                    <td>Coffee Maker</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$991.35</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Wilson</td>
+                    <td>Cotton T-Shirt</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,017.39</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Wilson</td>
+                    <td>Plant Pot</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,231.14</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Wilson</td>
+                    <td>Power Bank</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,443.72</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Wilson</td>
+                    <td>Resistance Bands</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,360.83</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Wilson</td>
+                    <td>Baseball Cap</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,172.80</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Wilson</td>
+                    <td>Denim Jeans</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$471.00</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Michael Wilson</td>
+                    <td>Python Programming</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$139.95</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Patricia Anderson</td>
+                    <td>Jump Rope</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,122.95</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Patricia Anderson</td>
+                    <td>Leather Belt</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,490.45</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Patricia Anderson</td>
+                    <td>Phone Case</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$220.18</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Patricia Anderson</td>
+                    <td>Vase</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$187.35</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Patricia Anderson</td>
+                    <td>Garden Tools</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$13.83</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Patricia Anderson</td>
+                    <td>Kitchen Knife Set</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$670.12</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Patricia Anderson</td>
+                    <td>Phone Case</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$220.18</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Richard Rodriguez</td>
+                    <td>Biography</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$349.20</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Richard Rodriguez</td>
+                    <td>Basketball</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$361.63</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Richard Rodriguez</td>
+                    <td>Data Science Guide</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,401.90</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Richard Rodriguez</td>
+                    <td>Fiction Novel</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,766.48</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Richard Rodriguez</td>
+                    <td>Tablet 10</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,872.04</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Richard Rodriguez</td>
+                    <td>Dumbbells</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,225.48</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Richard Rodriguez</td>
+                    <td>Power Bank</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$721.86</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Richard Rodriguez</td>
+                    <td>Running Shorts</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$962.34</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Richard Rodriguez</td>
+                    <td>USB-C Cable</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$215.42</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Richard Rodriguez</td>
+                    <td>Mystery Thriller</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$354.73</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Richard Rodriguez</td>
+                    <td>Dumbbells</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,531.85</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Richard Rodriguez</td>
+                    <td>Keyboard</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$815.76</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Richard Rodriguez</td>
+                    <td>Python Programming</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$419.85</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Richard Rodriguez</td>
+                    <td>Sci-Fi</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,548.60</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Richard Rodriguez</td>
+                    <td>Smart Watch</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,064.64</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Richard Rodriguez</td>
+                    <td>Leather Belt</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,490.45</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Richard Rodriguez</td>
+                    <td>Yoga Mat</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$430.35</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Robert Davis</td>
+                    <td>Baseball Cap</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$938.24</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Robert Davis</td>
+                    <td>History Book</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$382.14</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Robert Davis</td>
+                    <td>Towels Set</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$940.16</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Robert Davis</td>
+                    <td>Vase</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$312.25</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Robert Martin</td>
+                    <td>Basketball</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,084.89</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Robert Martin</td>
+                    <td>Rug</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,405.40</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Robert Martin</td>
+                    <td>Summer Dress</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$182.20</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Robert Martin</td>
+                    <td>Towels Set</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,350.40</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Robert Martin</td>
+                    <td>Wireless Mouse</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,567.50</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Robert Martin</td>
+                    <td>Backpack</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$343.35</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Robert Martin</td>
+                    <td>Cotton T-Shirt</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,017.39</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Robert Martin</td>
+                    <td>Fitness Tracker</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$276.15</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Robert Martin</td>
+                    <td>Poetry</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,481.22</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Robert Taylor</td>
+                    <td>Sunglasses</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$229.50</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Robert Taylor</td>
+                    <td>Backpack</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$228.90</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Robert Taylor</td>
+                    <td>Fitness Tracker</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$110.46</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Brown</td>
+                    <td>Denim Jeans</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$471.00</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Davis</td>
+                    <td>Jump Rope</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$424.59</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Davis</td>
+                    <td>Sunglasses</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$183.60</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Davis</td>
+                    <td>Towels Set</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$940.16</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Davis</td>
+                    <td>Winter Jacket</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,135.23</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Davis</td>
+                    <td>Python Programming</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$559.80</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Miller</td>
+                    <td>Mystery Thriller</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,064.19</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Miller</td>
+                    <td>Bluetooth Speaker</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,184.00</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Miller</td>
+                    <td>Dumbbells</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$919.11</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Miller</td>
+                    <td>Leather Belt</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$996.18</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Miller</td>
+                    <td>Power Bank</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,443.72</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Miller</td>
+                    <td>Tablet 10</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$936.02</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Miller</td>
+                    <td>Garden Tools</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$55.32</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Miller</td>
+                    <td>Mystery Thriller</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$354.73</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Miller</td>
+                    <td>Python Programming</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$699.75</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Miller</td>
+                    <td>Smart Watch</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$266.16</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Rodriguez</td>
+                    <td>Cotton T-Shirt</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,017.39</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Rodriguez</td>
+                    <td>Leather Belt</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$996.18</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Rodriguez</td>
+                    <td>Smart Watch</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$266.16</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Rodriguez</td>
+                    <td>Summer Dress</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$91.10</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Rodriguez</td>
+                    <td>Vase</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$312.25</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Thomas</td>
+                    <td>Garden Tools</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$69.15</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Thomas</td>
+                    <td>Keyboard</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$407.88</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Thomas</td>
+                    <td>Poetry</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,481.22</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Thomas</td>
+                    <td>Rug</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$562.16</td>
+                    <td><span class="payment-status status-refunded">Refunded</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Thomas</td>
+                    <td>Denim Jeans</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$157.00</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Sarah Thomas</td>
+                    <td>Kitchen Knife Set</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,005.18</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Susan Garcia</td>
+                    <td>Running Shorts</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$320.78</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Susan Taylor</td>
+                    <td>Cotton T-Shirt</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$678.26</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Susan Taylor</td>
+                    <td>Tablet 10</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,340.05</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>Susan Taylor</td>
+                    <td>Candles</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$227.40</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Susan Taylor</td>
+                    <td>Candles</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$227.40</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Susan Taylor</td>
+                    <td>Running Shorts</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$962.34</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Susan Taylor</td>
+                    <td>Wireless Mouse</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,254.00</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Susan Taylor</td>
+                    <td>Kitchen Knife Set</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,005.18</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Susan Taylor</td>
+                    <td>Running Shoes</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$329.86</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Susan Taylor</td>
+                    <td>Resistance Bands</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$453.61</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Susan Taylor</td>
+                    <td>Smart Watch</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$532.32</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Susan Taylor</td>
+                    <td>Tablet 10</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,340.05</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Susan Taylor</td>
+                    <td>Winter Jacket</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,513.64</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Thomas Davis</td>
+                    <td>Denim Jeans</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$785.00</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Thomas Davis</td>
+                    <td>Keyboard</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$203.94</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Thomas Garcia</td>
+                    <td>Bluetooth Speaker</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,480.00</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Thomas Garcia</td>
+                    <td>Candles</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$379.00</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Thomas Garcia</td>
+                    <td>Resistance Bands</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$453.61</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Thomas Garcia</td>
+                    <td>Biography</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$436.50</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Thomas Garcia</td>
+                    <td>Bluetooth Speaker</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$296.00</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Thomas Garcia</td>
+                    <td>LED Bulbs</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$470.10</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Thomas Garcia</td>
+                    <td>USB-C Cable</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$430.84</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>Thomas Thomas</td>
+                    <td>Candles</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$303.20</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Thomas Thomas</td>
+                    <td>Candles</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$303.20</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Thomas Thomas</td>
+                    <td>Water Bottle</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$557.40</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Thomas Williams</td>
+                    <td>Bluetooth Speaker</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$1,480.00</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Thomas Williams</td>
+                    <td>Headphones</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$634.80</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Thomas Williams</td>
+                    <td>Towels Set</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$2,350.40</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Thomas Williams</td>
+                    <td>Garden Tools</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$55.32</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Thomas Williams</td>
+                    <td>Power Bank</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$360.93</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>Thomas Williams</td>
+                    <td>Sunglasses</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$137.70</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>William Jackson</td>
+                    <td>Baseball Cap</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$234.56</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>William Jackson</td>
+                    <td>Baseball Cap</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$938.24</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>William Jackson</td>
+                    <td>Candles</td>
+                    <td class="quantity">5</td>
+                    <td class="amount">$379.00</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>William Jackson</td>
+                    <td>Leather Belt</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$1,494.27</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>William Jackson</td>
+                    <td>Leather Belt</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,992.36</td>
+                    <td><span class="payment-status status-completed">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>William Jackson</td>
+                    <td>Python Programming</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$419.85</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>William Jackson</td>
+                    <td>Towels Set</td>
+                    <td class="quantity">4</td>
+                    <td class="amount">$1,880.32</td>
+                    <td><span class="payment-status status-failed">Failed</span></td>
+                </tr>
+                <tr>
+                    <td>William Jackson</td>
+                    <td>Baseball Cap</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$234.56</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>William Jackson</td>
+                    <td>Fiction Novel</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$883.24</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>William Jackson</td>
+                    <td>Fitness Tracker</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$165.69</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>William Jackson</td>
+                    <td>Keyboard</td>
+                    <td class="quantity">3</td>
+                    <td class="amount">$611.82</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>William Jackson</td>
+                    <td>Plant Pot</td>
+                    <td class="quantity">2</td>
+                    <td class="amount">$820.76</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>William Johnson</td>
+                    <td>Summer Dress</td>
+                    <td class="quantity">1</td>
+                    <td class="amount">$45.55</td>
+                    <td><span class="payment-status status-pending">Pending</span></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="footer">
+            <p>Report generated from ecom.db database</p>
+            <p>Query: Joins users, orders, order_items, products, and payments tables</p>
+        </div>
+    </div>
+</body>
+</html>

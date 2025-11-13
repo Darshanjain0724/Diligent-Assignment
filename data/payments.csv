@@ -1,0 +1,201 @@
+payment_id,order_id,amount,method,status
+1,1,75.05,Cash on Delivery,Completed
+2,2,324.2,Bank Transfer,Completed
+3,3,75.75,PayPal,Completed
+4,4,651.77,Credit Card,Refunded
+5,5,473.46,Cash on Delivery,Completed
+6,6,460.74,Cash on Delivery,Pending
+7,7,335.1,Bank Transfer,Pending
+8,8,958.57,Bank Transfer,Completed
+9,9,814.75,PayPal,Completed
+10,10,514.46,Debit Card,Completed
+11,11,262.79,Bank Transfer,Refunded
+12,12,533.59,Cash on Delivery,Pending
+13,13,376.62,PayPal,Refunded
+14,14,420.59,PayPal,Completed
+15,15,793.44,PayPal,Completed
+16,16,343.1,Cash on Delivery,Refunded
+17,17,298.46,Cash on Delivery,Pending
+18,18,346.69,Cash on Delivery,Pending
+19,19,918.41,PayPal,Refunded
+20,20,146.37,Credit Card,Failed
+21,21,567.74,PayPal,Pending
+22,22,676.71,Cash on Delivery,Completed
+23,23,653.1,Bank Transfer,Failed
+24,24,37.87,PayPal,Pending
+25,25,952.15,PayPal,Refunded
+26,26,208.17,Debit Card,Pending
+27,27,95.62,Credit Card,Completed
+28,28,668.69,Cash on Delivery,Pending
+29,29,605.3,Debit Card,Pending
+30,30,197.23,Cash on Delivery,Pending
+31,31,726.76,Credit Card,Refunded
+32,32,377.01,Debit Card,Refunded
+33,33,618.38,Bank Transfer,Pending
+34,34,543.33,PayPal,Refunded
+35,35,905.89,Debit Card,Failed
+36,36,684.74,Cash on Delivery,Refunded
+37,37,472.45,PayPal,Refunded
+38,38,512.85,Bank Transfer,Pending
+39,39,820.55,Cash on Delivery,Pending
+40,40,875.54,Credit Card,Refunded
+41,41,876.63,Cash on Delivery,Completed
+42,42,717.17,Cash on Delivery,Completed
+43,43,299.36,Debit Card,Failed
+44,44,460.33,Cash on Delivery,Pending
+45,45,834.43,Credit Card,Pending
+46,46,820.37,PayPal,Completed
+47,47,426.6,Bank Transfer,Failed
+48,48,251.06,Credit Card,Failed
+49,49,240.05,PayPal,Completed
+50,50,842.39,PayPal,Pending
+51,51,154.85,PayPal,Refunded
+52,52,702.15,Debit Card,Refunded
+53,53,459.63,Credit Card,Completed
+54,54,38.62,Debit Card,Pending
+55,55,557.83,Cash on Delivery,Refunded
+56,56,128.96,PayPal,Pending
+57,57,315.13,Credit Card,Pending
+58,58,431.43,Cash on Delivery,Refunded
+59,59,81.55,Bank Transfer,Completed
+60,60,639.32,Cash on Delivery,Pending
+61,61,724.17,PayPal,Refunded
+62,62,21.53,PayPal,Pending
+63,63,579.25,Debit Card,Completed
+64,64,533.01,PayPal,Completed
+65,65,954.34,Cash on Delivery,Completed
+66,66,402.64,Bank Transfer,Completed
+67,67,642.96,PayPal,Failed
+68,68,752.37,PayPal,Completed
+69,69,357.91,Credit Card,Failed
+70,70,150.74,PayPal,Failed
+71,71,817.24,Debit Card,Refunded
+72,72,981.2,Bank Transfer,Pending
+73,73,815.27,Credit Card,Refunded
+74,74,56.24,Debit Card,Completed
+75,75,795.29,Credit Card,Failed
+76,76,934.7,Cash on Delivery,Refunded
+77,77,989.34,Cash on Delivery,Refunded
+78,78,268.25,Debit Card,Failed
+79,79,369.83,Credit Card,Failed
+80,80,287.75,PayPal,Refunded
+81,81,891.7,Bank Transfer,Refunded
+82,82,352.26,Debit Card,Refunded
+83,83,698.23,PayPal,Failed
+84,84,805.13,Bank Transfer,Completed
+85,85,442.0,Debit Card,Failed
+86,86,334.79,Credit Card,Failed
+87,87,667.7,PayPal,Refunded
+88,88,610.57,Bank Transfer,Pending
+89,89,695.97,PayPal,Refunded
+90,90,61.51,PayPal,Refunded
+91,91,289.06,Credit Card,Completed
+92,92,677.76,Bank Transfer,Failed
+93,93,522.82,Debit Card,Completed
+94,94,159.92,Cash on Delivery,Refunded
+95,95,54.1,Credit Card,Pending
+96,96,782.95,PayPal,Failed
+97,97,395.2,Cash on Delivery,Completed
+98,98,612.99,Bank Transfer,Failed
+99,99,384.57,Credit Card,Pending
+100,100,538.87,Bank Transfer,Failed
+101,101,656.57,Debit Card,Completed
+102,102,45.4,Debit Card,Refunded
+103,103,527.39,Cash on Delivery,Completed
+104,104,276.54,PayPal,Refunded
+105,105,230.28,Cash on Delivery,Failed
+106,106,700.1,Bank Transfer,Pending
+107,107,140.18,Credit Card,Refunded
+108,108,189.2,Bank Transfer,Completed
+109,109,814.3,PayPal,Failed
+110,110,715.35,Cash on Delivery,Failed
+111,111,893.51,Debit Card,Pending
+112,112,797.82,Cash on Delivery,Pending
+113,113,138.94,Debit Card,Pending
+114,114,252.0,Bank Transfer,Completed
+115,115,373.68,Cash on Delivery,Failed
+116,116,478.06,Cash on Delivery,Pending
+117,117,619.71,Credit Card,Completed
+118,118,323.1,Bank Transfer,Refunded
+119,119,773.78,Cash on Delivery,Completed
+120,120,142.82,PayPal,Completed
+121,121,460.98,Cash on Delivery,Failed
+122,122,145.77,Cash on Delivery,Pending
+123,123,772.43,Debit Card,Refunded
+124,124,512.81,Credit Card,Completed
+125,125,527.74,PayPal,Pending
+126,126,178.73,Debit Card,Failed
+127,127,948.53,Cash on Delivery,Failed
+128,128,849.02,PayPal,Pending
+129,129,642.36,Cash on Delivery,Failed
+130,130,142.67,PayPal,Completed
+131,131,512.52,Debit Card,Pending
+132,132,187.78,Cash on Delivery,Failed
+133,133,845.68,Cash on Delivery,Completed
+134,134,828.73,Credit Card,Completed
+135,135,64.55,Cash on Delivery,Failed
+136,136,658.11,Cash on Delivery,Refunded
+137,137,625.75,Credit Card,Refunded
+138,138,891.22,Cash on Delivery,Failed
+139,139,649.07,PayPal,Refunded
+140,140,259.98,Bank Transfer,Failed
+141,141,464.47,Credit Card,Pending
+142,142,450.81,Bank Transfer,Refunded
+143,143,219.94,Cash on Delivery,Pending
+144,144,326.33,PayPal,Failed
+145,145,975.87,Debit Card,Failed
+146,146,524.68,Credit Card,Failed
+147,147,256.9,Credit Card,Failed
+148,148,460.6,Debit Card,Completed
+149,149,69.59,Bank Transfer,Refunded
+150,150,263.3,Debit Card,Failed
+151,151,935.08,PayPal,Pending
+152,152,767.86,Bank Transfer,Refunded
+153,153,508.78,PayPal,Refunded
+154,154,42.71,Bank Transfer,Refunded
+155,155,967.35,Debit Card,Failed
+156,156,67.68,PayPal,Refunded
+157,157,605.57,Bank Transfer,Failed
+158,158,545.96,Credit Card,Refunded
+159,159,151.26,PayPal,Failed
+160,160,768.58,PayPal,Completed
+161,161,412.57,Cash on Delivery,Pending
+162,162,375.27,PayPal,Completed
+163,163,398.62,Bank Transfer,Failed
+164,164,828.81,Cash on Delivery,Completed
+165,165,146.09,Credit Card,Refunded
+166,166,385.73,PayPal,Failed
+167,167,759.87,Debit Card,Refunded
+168,168,510.08,Credit Card,Completed
+169,169,154.3,PayPal,Refunded
+170,170,528.95,Debit Card,Pending
+171,171,341.41,Cash on Delivery,Failed
+172,172,179.25,Cash on Delivery,Failed
+173,173,601.85,Cash on Delivery,Refunded
+174,174,714.57,PayPal,Refunded
+175,175,819.43,PayPal,Failed
+176,176,680.33,Bank Transfer,Failed
+177,177,800.82,Credit Card,Refunded
+178,178,280.22,Cash on Delivery,Pending
+179,179,726.97,Cash on Delivery,Refunded
+180,180,187.1,Cash on Delivery,Refunded
+181,181,164.82,Debit Card,Completed
+182,182,581.12,Credit Card,Pending
+183,183,38.56,PayPal,Refunded
+184,184,168.4,Debit Card,Refunded
+185,185,511.78,Cash on Delivery,Refunded
+186,186,875.36,Credit Card,Pending
+187,187,528.31,Cash on Delivery,Failed
+188,188,998.16,Bank Transfer,Refunded
+189,189,327.48,Debit Card,Refunded
+190,190,913.88,PayPal,Failed
+191,191,682.35,PayPal,Refunded
+192,192,208.42,Debit Card,Failed
+193,193,566.92,Debit Card,Failed
+194,194,775.75,Debit Card,Refunded
+195,195,330.7,PayPal,Failed
+196,196,302.03,Cash on Delivery,Refunded
+197,197,897.85,Bank Transfer,Failed
+198,198,955.52,Debit Card,Failed
+199,199,61.23,Credit Card,Failed
+200,200,925.53,PayPal,Refunded
